@@ -1,0 +1,81 @@
+{% extends 'base/base.html' %}
+
+{% block title %}Carrito de Compras - Tienda Online{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="bi bi-cart"></i> Carrito de Compras
+        </h1>
+    </div>
+</div>
+
+{% if productos_carrito %}
+    <div class="row">
+        <div class="col-md-8">
+            {% for item in productos_carrito %}
+                <div class="card mb-3">
+                    <div class="row g-0">
+                        <div class="col-md-3">
+                            <img src="{{ item.imagen_url }}" class="img-fluid rounded-start h-100" alt="{{ item.nombre }}" style="object-fit: cover;">
+                        </div>
+                        <div class="col-md-9">
+                            <div class="card-body">
+                                <h5 class="card-title">{{ item.nombre }}</h5>
+                                <p class="card-text">
+                                    <strong>Precio unitario:</strong> ${{ item.precio }}<br>
+                                    <strong>Cantidad:</strong> {{ item.cantidad }}<br>
+                                    <strong>Subtotal:</strong> ${{ item.subtotal }}
+                                </p>
+                                <a href="{% url 'eliminar_del_carrito' item.id %}" class="btn btn-danger btn-sm">
+                                    <i class="bi bi-trash"></i> Eliminar
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Resumen del Pedido</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-3">
+                        <span>Total de productos:</span>
+                        <span>{{ productos_carrito|length }}</span>
+                    </div>
+                    <hr>
+                    <div class="d-flex justify-content-between mb-3">
+                        <strong>Total a pagar:</strong>
+                        <strong class="text-primary">${{ total }}</strong>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'checkout' %}" class="btn btn-success btn-lg">
+                            <i class="bi bi-credit-card"></i> Proceder al Pago
+                        </a>
+                        <a href="{% url 'lista_productos' %}" class="btn btn-outline-primary">
+                            <i class="bi bi-arrow-left"></i> Seguir Comprando
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% else %}
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-info text-center">
+                <h4><i class="bi bi-cart-x"></i> Tu carrito está vacío</h4>
+                <p>¡Explora nuestros productos y encuentra algo que te guste!</p>
+                <a href="{% url 'lista_productos' %}" class="btn btn-primary">
+                    <i class="bi bi-shop"></i> Ver Productos
+                </a>
+            </div>
+        </div>
+    </div>
+{% endif %}
+{% endblock %}
